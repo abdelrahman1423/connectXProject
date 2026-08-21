@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARCHIVE // Wikipedia Research Uplink</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"><span>W</span></div>
+      ARCHIVE
+    </div>
+    <div class="status-strip">
+      <span id="system-status"><span class="dot"></span>WIKI LINK ONLINE</span>
+      <span>MODEL: LLAMA-3.3-70B</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- HERO / UPLINK CONSOLE -->
+    <section class="hero">
+      <div class="eyebrow">// live encyclopedic uplink</div>
+      <h1>Query the archive.<br>Walk out with a <span class="accent">study deck.</span></h1>
+      <p class="sub">Pull any Wikipedia article, compress it into what matters, and get tested on it — before you forget you read it.</p>
+
+      <div class="uplink">
+        <div class="uplink-frame active">
+          <span class="uplink-prompt">&gt;</span>
+          <input type="text" id="search-input" placeholder="search_target: e.g. 'CRISPR', 'Byzantine Empire', 'Neural networks'" />
+          <button class="uplink-btn" id="fetch-btn">Fetch</button>
+        </div>
+      </div>
+
+      <!-- Persona Toggle -->
+      <div class="persona-row">
+        <button class="persona-btn on" data-persona="eli5">
+          <span class="indicator"></span>ELI5 / Beginner
+        </button>
+        <button class="persona-btn" data-persona="academic">
+          <span class="indicator"></span>Academic Research
+        </button>
+      </div>
+
+      <!-- Sample Chips -->
+      <div class="sample-chips" id="chips-container">
+        <button class="chip" data-topic="Mitochondria">Mitochondria</button>
+        <button class="chip" data-topic="Black hole">Black holes</button>
+        <button class="chip" data-topic="Cold War">The Cold War</button>
+        <button class="chip" data-topic="Machine learning">Machine learning</button>
+        <button class="chip" data-topic="Ottoman Empire">Ottoman Empire</button>
+      </div>
+    </section>
+
+    <!-- SECTION 1: SUMMARY DOSSIER -->
+    <div class="section-label"><span class="tag">01</span> Decrypted Summary</div>
+
+    <section class="dossier reveal d1">
+      <div class="dossier-head">
+        <div>
+          <div class="dossier-title">
+            <span id="topic-title">Ready for Query</span>
+            <span class="file-id" id="file-id">FILE_0X0000</span>
+          </div>
+          <div class="dossier-desc" id="topic-desc">Enter a search target above to connect to live Wikipedia knowledge.</div>
+        </div>
+        <div class="persona-badge" id="persona-badge">MODE: ELI5</div>
+      </div>
+
+      <div class="dossier-body">
+        <div class="dossier-main">
+          <ul class="bullet-list" id="bullet-list">
+            <li><span class="num">--</span>No active data pulled yet. Run a search query.</li>
+          </ul>
+        </div>
+
+        <aside class="dossier-side">
+          <div class="hud-block">
+            <div class="hud-label">Reading Metrics</div>
+            <div class="metric-grid">
+              <div class="metric-cell">
+                <div class="val" id="metric-read-time">0</div>
+                <div class="lbl">min read</div>
+              </div>
+              <div class="metric-cell">
+                <div class="val" id="metric-word-count">0</div>
+                <div class="lbl">words</div>
+              </div>
+            </div>
+            <div class="complexity-bar"><div class="fill" id="complexity-fill" style="width: 0%;"></div></div>
+            <div class="hud-label" style="margin-top:8px; text-transform:none; letter-spacing:0;">
+              Complexity: <span id="complexity-level" style="color:var(--amber)">None</span>
+            </div>
+          </div>
+
+          <div class="hud-block">
+            <div class="hud-label">Related Signals</div>
+            <ul class="related-list" id="related-list">
+              <li><a href="#">No signals fetched <span class="arrow">→</span></a></li>
+            </ul>
+          </div>
+
+          <button class="export-btn" id="export-btn">⇓ Export Study Deck (.md)</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 2: QUIZ CHALLENGE -->
+    <div class="section-label"><span class="tag">02</span> Comprehension Challenge</div>
+
+    <section class="quiz-card reveal d2">
+      <div class="quiz-top">
+        <div class="quiz-title">🛡 Verify Understanding</div>
+        <div class="quiz-progress">
+          <div id="quiz-segments" style="display:flex; gap:6px;"></div>
+          <span id="quiz-progress-text">Q0 / 0</span>
+        </div>
+      </div>
+      <div class="quiz-body">
+        <div class="quiz-q" id="quiz-question">Fetch an article to generate a comprehension test.</div>
+        <div class="quiz-options" id="quiz-options">
+          <!-- Dynamic Quiz Options populated by JS -->
+        </div>
+        <div class="quiz-explain" id="quiz-explain" style="display: none;">
+          <!-- Dynamic Explanation populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: EXPORTABLE DECK -->
+    <div class="section-label"><span class="tag">03</span> Exportable Deck</div>
+
+    <section class="deck-preview reveal d3">
+      <div class="win-dots"><span></span><span></span><span></span></div>
+      <div class="deck-preview-inner" id="deck-preview-content">
+        <div class="md-dim">// Awaiting backend deck serialization...</div>
+      </div>
+    </section>
+
+    <footer class="footer-note">SESSION SECURE · DATA SOURCED FROM WIKIPEDIA · NO INFO FABRICATED BEYOND SOURCE ARTICLE</footer>
+
+  </main>
+
+  <script src="dummyjs.js"></script>
+</body>
+</html>
